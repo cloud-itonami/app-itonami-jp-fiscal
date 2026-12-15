@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-jp-fiscal
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.jpfiscal.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-jp-fiscal")
+  (:iri-base "https://itonami.cloud/ns/jp-fiscal#")
+
+  (class :jp-fiscal/BudgetBook
+    (:extends [:kotoba/Resource])
+    (:implements [:jp-fiscal/DomainGovernedArtifact])
+    (:primary-key :jp-fiscal/entityId)
+    (:required [:jp-fiscal/entityId :jp-fiscal/fiscalYear :jp-fiscal/issuingMinistry :jp-fiscal/totalAppropriationYen :jp-fiscal/sourceUrl :jp-fiscal/ingestedAt])
+    (:invariant "Every Contract and SubsidyGrant must trace back to exactly one Appropriation, which must belong to a BudgetBook. Orphaned fund flows without")
+    (:meaning "governance"))
+
+  (class :jp-fiscal/Appropriation
+    (:extends [:kotoba/Resource])
+    (:implements [:jp-fiscal/DomainGovernedArtifact])
+    (:primary-key :jp-fiscal/entityId)
+    (:required [:jp-fiscal/entityId :jp-fiscal/lineItemCode :jp-fiscal/allocatedAmountYen :jp-fiscal/purposeDescription :jp-fiscal/isCarriedForward])
+    (:invariant "No record may contain PII or payment-level detail. All data originates from already-public government sources; the isPubliclyDisclosed flag")
+    (:meaning "compliance"))
+
+  (class :jp-fiscal/Contract
+    (:extends [:kotoba/Resource])
+    (:implements [:jp-fiscal/DomainGovernedArtifact])
+    (:primary-key :jp-fiscal/entityId)
+    (:required [:jp-fiscal/entityId :jp-fiscal/contractNumber :jp-fiscal/contractedAmountYen :jp-fiscal/procuringEntity :jp-fiscal/awardDate :jp-fiscal/sourceAdapter])
+    (:invariant "Every objectType record must carry a sourceAdapter or sourceUrl field identifying the originating government data portal, ensuring full trac")
+    (:meaning "provenance"))
+
+  (class :jp-fiscal/SubsidyGrant
+    (:extends [:kotoba/Resource])
+    (:implements [:jp-fiscal/DomainGovernedArtifact])
+    (:primary-key :jp-fiscal/entityId)
+    (:required [:jp-fiscal/entityId :jp-fiscal/grantProgramCode :jp-fiscal/grantedAmountYen :jp-fiscal/recipientName :jp-fiscal/paymentDate :jp-fiscal/isPubliclyDisclosed])
+    (:invariant "AuditFinding severityLevel must be an integer in range 1-5. Findings with severityLevel >= 4 and affectedAmountYen > 0 must be linked to at")
+    (:meaning "classification"))
+
+  (class :jp-fiscal/AuditFinding
+    (:extends [:kotoba/Resource])
+    (:implements [:jp-fiscal/DomainGovernedArtifact])
+    (:primary-key :jp-fiscal/entityId)
+    (:required [:jp-fiscal/entityId :jp-fiscal/findingCode :jp-fiscal/severityLevel :jp-fiscal/affectedAmountYen :jp-fiscal/auditReportDate :jp-fiscal/findingSummary])
+    (:invariant "BeneficialOwner records with ownerType 'corporation' must have a non-empty registrationNumber matching the 13-digit 法人番号 format. Individual-")
+    (:meaning "identity"))
+
+  (class :jp-fiscal/BeneficialOwner
+    (:extends [:kotoba/Resource])
+    (:implements [:jp-fiscal/DomainGovernedArtifact])
+    (:primary-key :jp-fiscal/entityId)
+    (:required [:jp-fiscal/entityId :jp-fiscal/ownerName :jp-fiscal/registrationNumber :jp-fiscal/ownerType :jp-fiscal/isVerified])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An entity or individual identified as a beneficial owner of government funds through contracts or subsidies."))
+
+  (relation :jp-fiscal/budgetBookContainsAppropriation
+    (:from :jp-fiscal/BudgetBook)
+    (:to :jp-fiscal/Appropriation)
+    (:foreign-key :jp-fiscal/entityId))
+
+  (relation :jp-fiscal/appropriationFundsContract
+    (:from :jp-fiscal/Appropriation)
+    (:to :jp-fiscal/Contract)
+    (:foreign-key :jp-fiscal/entityId))
+
+  (relation :jp-fiscal/appropriationFundsSubsidyGrant
+    (:from :jp-fiscal/Appropriation)
+    (:to :jp-fiscal/SubsidyGrant)
+    (:foreign-key :jp-fiscal/entityId))
+
+  (relation :jp-fiscal/contractIdentifiesBeneficialOwner
+    (:from :jp-fiscal/Contract)
+    (:to :jp-fiscal/BeneficialOwner)
+    (:foreign-key :jp-fiscal/entityId))
+
+  (relation :jp-fiscal/subsidyGrantIdentifiesBeneficialOwner
+    (:from :jp-fiscal/SubsidyGrant)
+    (:to :jp-fiscal/BeneficialOwner)
+    (:foreign-key :jp-fiscal/entityId))
+
+  (action :jp-fiscal/ingest-budget-book
+    (:target :jp-fiscal/BudgetBook)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingest a new budget book record from a government open-data source, normalizing fiscal year and ministry fields."))
+
+  (action :jp-fiscal/link-appropriation-to-contract
+    (:target :jp-fiscal/Appropriation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Establish a funding link between an appropriation line-item and a contract awarded under that appropriation."))
+
+  (action :jp-fiscal/flag-audit-finding-severity
+    (:target :jp-fiscal/AuditFinding)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Set or update the severity level of an audit finding based on the affected amount and nature of irregularity."))
+
+  (action :jp-fiscal/verify-beneficial-owner
+    (:target :jp-fiscal/BeneficialOwner)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a beneficial owner record as verified against the National Tax Agency corporate registry (法人番号)."))
+
+  (action :jp-fiscal/publish-subsidy-grant-disclosure
+    (:target :jp-fiscal/SubsidyGrant)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a subsidy grant record as publicly disclosed in accordance with government transparency obligations."))
+
+)
