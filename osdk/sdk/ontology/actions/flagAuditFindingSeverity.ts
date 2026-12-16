@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagAuditFindingSeverity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    affectedAmountYen: {
-      displayName: 'AffectedAmountYen';
+    affectedAmount: {
+      displayName: 'AffectedAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    auditReportDate: {
-      displayName: 'AuditReportDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,8 +53,8 @@ export namespace flagAuditFindingSeverity {
       nullable: false;
       type: 'string';
     };
-    findingSummary: {
-      displayName: 'FindingSummary';
+    findingDescription: {
+      displayName: 'FindingDescription';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,11 +65,35 @@ export namespace flagAuditFindingSeverity {
       nullable: false;
       type: 'string';
     };
+    isResolved: {
+      displayName: 'IsResolved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reportedAt: {
+      displayName: 'ReportedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     severityLevel: {
       displayName: 'SeverityLevel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +110,12 @@ export namespace flagAuditFindingSeverity {
   };
 
   /**
-   * Set or update the severity level of an audit finding based on the affected amount and nature of irregularity.
+   * Update the severity level of an audit finding based on the Board of Audit classification.
    */
   export interface Params {
-    readonly affectedAmountYen: ActionParam.PrimitiveType<'double'>;
+    readonly affectedAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly auditReportDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +127,19 @@ export namespace flagAuditFindingSeverity {
 
     readonly findingCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly findingSummary?: ActionParam.PrimitiveType<'string'> | null;
+    readonly findingDescription?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly severityLevel: ActionParam.PrimitiveType<'integer'>;
+    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reportedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly severityLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace flagAuditFindingSeverity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Set or update the severity level of an audit finding based on the affected amount and nature of irregularity.
+     * Update the severity level of an audit finding based on the Board of Audit classification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagAuditFindingSeverity.Params,
@@ -132,30 +164,34 @@ export namespace flagAuditFindingSeverity {
 }
 
 /**
- * Set or update the severity level of an audit finding based on the affected amount and nature of irregularity.
+ * Update the severity level of an audit finding based on the Board of Audit classification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} affectedAmountYen
- * @param {ActionParam.PrimitiveType<"timestamp">} [auditReportDate]
+ * @param {ActionParam.PrimitiveType<"double">} affectedAmount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} findingCode
- * @param {ActionParam.PrimitiveType<"string">} [findingSummary]
+ * @param {ActionParam.PrimitiveType<"string">} [findingDescription]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} severityLevel
+ * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [reportedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} severityLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagAuditFindingSeverity extends ActionDefinition<flagAuditFindingSeverity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagAuditFindingSeverity';
-    description: 'Set or update the severity level of an audit finding based on the affected amount and nature of irregularity.';
-    displayName: '検査指摘重大度設定';
+    description: 'Update the severity level of an audit finding based on the Board of Audit classification.';
+    displayName: 'Flag Audit Finding Severity';
     modifiedEntities: {
       AuditFinding: {
         created: true;

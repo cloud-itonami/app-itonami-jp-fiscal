@@ -16,6 +16,8 @@ export {
   BeneficialOwner,
   BudgetBook,
   Contract,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SubsidyGrant,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

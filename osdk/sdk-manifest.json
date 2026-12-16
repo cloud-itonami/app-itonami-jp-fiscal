@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-fiscal-v1",
   "ontologyApiName": "cloudItonamiAppItonamiJpFiscal",
-  "ontologySha256": "c545ee4a628ce8f85c3ded43d40ec618a4ee860df1a3de8331508b553d705876",
-  "ontologyMetadataSha256": "bbf40f8635db276aea915195743c18b5ca911859be90bf8ed0b7d856dc04f514",
-  "sdkTreeSha256": "7c52132c16ab2dd2b2248bb64dab436b1c98a54ca632357eaa520045d1b84c46",
-  "fileCount": 19,
+  "ontologySha256": "12ce9c21b3661693c085c88635e1edbe1b5214137fc7948c86e42fd92a8424eb",
+  "ontologyMetadataSha256": "75406ac776f04f4f2bfb33b068259f43da3b03a323ac3fb66a0deae589febe99",
+  "sdkTreeSha256": "512b85ea2e1c5271d9c5e26a3e22f4a6e97a1f9be6e7498214ef642728f2eae4",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "d28cce02a12b2f965882d7ee2a8362bdbda667c59f5c4c8fcca77b6f20b4e0ea"
+      "sha256": "a207d5bde03542689dbf56e5b5fc3544bf7389c3df1f0c85168650e818c12206"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/flagAuditFindingSeverity.ts",
-      "sha256": "95a2e6d4cdc036be8b4aa835c6c89640322ded4627b41d62f935ddbb8cbdcea3"
+      "sha256": "0f453779924f211e2252ce99a04d85dd4bd8db9b4025bcbd9f70803a8f465994"
     },
     {
       "path": "sdk/ontology/actions/ingestBudgetBook.ts",
-      "sha256": "4e58654da56a390c7b42c918c81e57e7ecfbbd514f441e32b13eade201c4cf35"
+      "sha256": "8279d8987939d4f36f393766feddeac9351c1353a0ed853ff382ee06246a9caf"
     },
     {
       "path": "sdk/ontology/actions/linkAppropriationToContract.ts",
-      "sha256": "4731fed5cb91370e9ca6766ecb4ba88668c83564938472cfdf5644f84944ee13"
+      "sha256": "7c97b416834a3f3e79e525bc178c2f2caf3d9c33abe537b8e1ea4ecfba260809"
     },
     {
       "path": "sdk/ontology/actions/publishSubsidyGrantDisclosure.ts",
-      "sha256": "815cb35a7fa0f764b79b7218aaf55ff009418c0b0aeb3074e5ded2b64186cca9"
+      "sha256": "f904d9545a06bd910ae73562d1c8f69df31ddb6edff9c4ccaed67d4685e98abf"
     },
     {
       "path": "sdk/ontology/actions/verifyBeneficialOwner.ts",
-      "sha256": "2d113c5b370d12ab9e65858116510efac6ad66e74fcfed3029e9bcfe096a491c"
+      "sha256": "effd8ed81d8727ddbda9ef7142c0427f8cf20494b6704d0a856cc0c2aa18c2b9"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "d9823f8d05b736e292050b04720b9b958a2224a53087087d8ee55d825d955506"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "48685dd0cc8f5cda72d1350780b4c63ade439f716692e70a8ad5ea7d5ab73e4f"
+      "sha256": "c973d7528c27774723b945f2d5e9d447a1c965c19c27ab1cfc4c7256059efee0"
     },
     {
       "path": "sdk/ontology/objects/Appropriation.ts",
-      "sha256": "2e2e3c43893bc6161596071be2d47f1c685448736d1e7ca6e1017547e7f64f75"
+      "sha256": "81f252d298fa953adbe3dd72c9ba46ac42731b34497aa8afba30fc04764869e7"
     },
     {
       "path": "sdk/ontology/objects/AuditFinding.ts",
-      "sha256": "06d672ecf4c6672ccf4c6f153c6312e815e9de3da7bd88db09a7521bab221143"
+      "sha256": "06d64f5974e284420545b27dab3bde0bebad85cdf9e5d371b744c64cd5f9235b"
     },
     {
       "path": "sdk/ontology/objects/BeneficialOwner.ts",
-      "sha256": "2f302f4595767ee7541ae3c81f8a533ec29e2e8d48441e7b7e3615e0bb835055"
+      "sha256": "efad4ac49981b46f4d192debb5829abe796bcc045424584bb9b7cf7135bb9f04"
     },
     {
       "path": "sdk/ontology/objects/BudgetBook.ts",
-      "sha256": "6159206c51a1581b8e8677fbd8d8a0fd1b90ed5b3ea9f037fb865a354196f281"
+      "sha256": "b0a7338c3ab5784e2e2c512f0c02b935dfdb9ee8c2f4554f480b5296d7fd26b5"
     },
     {
       "path": "sdk/ontology/objects/Contract.ts",
-      "sha256": "a8f1ba1ccd7940ecc2bf455168427e19d748f049e55de0fbe16e90bb621c4c17"
+      "sha256": "bcefb5609718a447a270edece1458249b70718cbcf478de44e09a7c44003fcc8"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "136d2275d363cb0271e278dbedfdb0a72735834abd5571507c287e61add7261b"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "4d704ce2e9ea26b60bb1e428257143b0c68bbb72cb08ed4d815451109bb8b589"
     },
     {
       "path": "sdk/ontology/objects/SubsidyGrant.ts",
-      "sha256": "1a3ec31e0e95671a68fde956185df53f198710052c13babc4c633303281e621f"
+      "sha256": "5c094b1ead3db0a01e1d1527b9227cd5b0cf3a98bb9eb26d667a4cde340fd228"
     },
     {
       "path": "sdk/ontology/queries.ts",

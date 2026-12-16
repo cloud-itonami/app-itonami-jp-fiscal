@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestBudgetBook {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -53,10 +59,28 @@ export namespace ingestBudgetBook {
       nullable: true;
       type: 'timestamp';
     };
+    isProvisional: {
+      displayName: 'IsProvisional';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     issuingMinistry: {
       displayName: 'IssuingMinistry';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     sourceUrl: {
@@ -65,8 +89,8 @@ export namespace ingestBudgetBook {
       nullable: true;
       type: 'string';
     };
-    totalAppropriationYen: {
-      displayName: 'TotalAppropriationYen';
+    totalBudgetAmount: {
+      displayName: 'TotalBudgetAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
@@ -86,9 +110,11 @@ export namespace ingestBudgetBook {
   };
 
   /**
-   * Ingest a new budget book record from a government open-data source, normalizing fiscal year and ministry fields.
+   * Ingest a new budget book from a ministry or agency public source, normalizing fiscal year and amount fields.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,11 +129,17 @@ export namespace ingestBudgetBook {
 
     readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
+    readonly isProvisional?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly issuingMinistry: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceUrl?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly totalAppropriationYen: ActionParam.PrimitiveType<'double'>;
+    readonly totalBudgetAmount: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace ingestBudgetBook {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingest a new budget book record from a government open-data source, normalizing fiscal year and ministry fields.
+     * Ingest a new budget book from a ministry or agency public source, normalizing fiscal year and amount fields.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestBudgetBook.Params,
@@ -132,12 +164,13 @@ export namespace ingestBudgetBook {
 }
 
 /**
- * Ingest a new budget book record from a government open-data source, normalizing fiscal year and ministry fields.
+ * Ingest a new budget book from a ministry or agency public source, normalizing fiscal year and amount fields.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
@@ -145,17 +178,20 @@ export namespace ingestBudgetBook {
  * @param {ActionParam.PrimitiveType<"integer">} fiscalYear
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isProvisional]
  * @param {ActionParam.PrimitiveType<"string">} issuingMinistry
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [sourceUrl]
- * @param {ActionParam.PrimitiveType<"double">} totalAppropriationYen
+ * @param {ActionParam.PrimitiveType<"double">} totalBudgetAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestBudgetBook extends ActionDefinition<ingestBudgetBook.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestBudgetBook';
-    description: 'Ingest a new budget book record from a government open-data source, normalizing fiscal year and ministry fields.';
-    displayName: '予算帳取込';
+    description: 'Ingest a new budget book from a ministry or agency public source, normalizing fiscal year and amount fields.';
+    displayName: 'Ingest Budget Book';
     modifiedEntities: {
       BudgetBook: {
         created: true;

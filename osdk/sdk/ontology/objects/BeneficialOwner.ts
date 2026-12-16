@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Contract } from './Contract.js';
-import type { SubsidyGrant } from './SubsidyGrant.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +17,33 @@ import type {
 
 export namespace BeneficialOwner {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
+    | 'ontologyVerificationState'
     | 'ownerName'
-    | 'ownerType'
-    | 'registrationNumber'
+    | 'ownershipPercentage'
+    | 'registryNumber'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
     readonly contract: $SingleLinkAccessor<Contract>;
-    readonly subsidyGrant: $SingleLinkAccessor<SubsidyGrant>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +83,33 @@ export namespace BeneficialOwner {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OwnerName'
      */
     readonly ownerName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OwnerType'
+     *   display name: 'OwnershipPercentage'
      */
-    readonly ownerType: $PropType['string'] | undefined;
+    readonly ownershipPercentage: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationNumber'
+     *   display name: 'RegistryNumber'
      */
-    readonly registrationNumber: $PropType['string'] | undefined;
+    readonly registryNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +122,12 @@ export namespace BeneficialOwner {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,8 +158,8 @@ export interface BeneficialOwner extends $ObjectTypeDefinition {
     strictProps: BeneficialOwner.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BeneficialOwner';
-    description: 'An entity or individual identified as a beneficial owner of government funds through contracts or subsidies.';
-    displayName: '受益者';
+    description: 'A beneficial owner identified through Legal Affairs Bureau (Homusho) corporate registry disclosures linked to government contracts or subsidies.';
+    displayName: 'Beneficial Owner';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -141,19 +167,24 @@ export interface BeneficialOwner extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       contract: $ObjectMetadata.Link<Contract, false>;
-      subsidyGrant: $ObjectMetadata.Link<SubsidyGrant, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +224,33 @@ export interface BeneficialOwner extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OwnerName'
        */
       ownerName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OwnerType'
+       *   display name: 'OwnershipPercentage'
        */
-      ownerType: $PropertyDef<'string', 'nullable', 'single'>;
+      ownershipPercentage: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationNumber'
+       *   display name: 'RegistryNumber'
        */
-      registrationNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      registryNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +263,12 @@ export interface BeneficialOwner extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.BeneficialOwner';
     status: 'ACTIVE';

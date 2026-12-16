@@ -11,11 +11,41 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace linkAppropriationToContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    allocatedAmountYen: {
-      displayName: 'AllocatedAmountYen';
+    awardedAt: {
+      displayName: 'AwardedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    awardingEntity: {
+      displayName: 'AwardingEntity';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contractAmount: {
+      displayName: 'ContractAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
+    };
+    contractNumber: {
+      displayName: 'ContractNumber';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    contractType: {
+      displayName: 'ContractType';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,22 +77,22 @@ export namespace linkAppropriationToContract {
       nullable: false;
       type: 'string';
     };
-    isCarriedForward: {
-      displayName: 'IsCarriedForward';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    lineItemCode: {
-      displayName: 'LineItemCode';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    purposeDescription: {
-      displayName: 'PurposeDescription';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceUrl: {
+      displayName: 'SourceUrl';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +110,20 @@ export namespace linkAppropriationToContract {
   };
 
   /**
-   * Establish a funding link between an appropriation line-item and a contract awarded under that appropriation.
+   * Create a link between an appropriation and a contract, establishing the fund-flow trace from budget to procurement.
    */
   export interface Params {
-    readonly allocatedAmountYen: ActionParam.PrimitiveType<'double'>;
+    readonly awardedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly awardingEntity: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contractAmount: ActionParam.PrimitiveType<'double'>;
+
+    readonly contractNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly contractType?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +135,11 @@ export namespace linkAppropriationToContract {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCarriedForward?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lineItemCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly purposeDescription: ActionParam.PrimitiveType<'string'>;
+    readonly sourceUrl?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace linkAppropriationToContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Establish a funding link between an appropriation line-item and a contract awarded under that appropriation.
+     * Create a link between an appropriation and a contract, establishing the fund-flow trace from budget to procurement.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: linkAppropriationToContract.Params,
@@ -124,31 +164,36 @@ export namespace linkAppropriationToContract {
 }
 
 /**
- * Establish a funding link between an appropriation line-item and a contract awarded under that appropriation.
+ * Create a link between an appropriation and a contract, establishing the fund-flow trace from budget to procurement.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} allocatedAmountYen
+ * @param {ActionParam.PrimitiveType<"timestamp">} [awardedAt]
+ * @param {ActionParam.PrimitiveType<"string">} awardingEntity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} contractAmount
+ * @param {ActionParam.PrimitiveType<"string">} contractNumber
+ * @param {ActionParam.PrimitiveType<"string">} [contractType]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCarriedForward]
- * @param {ActionParam.PrimitiveType<"string">} lineItemCode
- * @param {ActionParam.PrimitiveType<"string">} purposeDescription
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceUrl]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface linkAppropriationToContract extends ActionDefinition<linkAppropriationToContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'linkAppropriationToContract';
-    description: 'Establish a funding link between an appropriation line-item and a contract awarded under that appropriation.';
-    displayName: '配分と契約の紐付け';
+    description: 'Create a link between an appropriation and a contract, establishing the fund-flow trace from budget to procurement.';
+    displayName: 'Link Appropriation to Contract';
     modifiedEntities: {
-      Appropriation: {
+      Contract: {
         created: true;
         modified: false;
       };

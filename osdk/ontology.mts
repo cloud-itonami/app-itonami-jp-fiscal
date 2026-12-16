@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,59 +34,100 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-jp-fiscal under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objBudgetBook = defineObject({
   apiName: "BudgetBook",
-  displayName: "予算帳",
-  pluralDisplayName: "予算帳s",
+  displayName: "Budget Book",
+  pluralDisplayName: "Budget Books",
   description: "A fiscal-year budget book published by a Japanese ministry or agency, containing line-item appropriations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
@@ -92,13 +136,17 @@ export const objBudgetBook = defineObject({
     entityId: str(),
     fiscalYear: int(),
     issuingMinistry: str(),
-    totalAppropriationYen: dbl(),
+    totalBudgetAmount: dbl(),
     sourceUrl: str(),
     ingestedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isProvisional: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,22 +154,26 @@ export const objBudgetBook = defineObject({
 
 export const objAppropriation = defineObject({
   apiName: "Appropriation",
-  displayName: "配分",
-  pluralDisplayName: "配分s",
-  description: "A single line-item appropriation within a budget book, representing allocated funds to a specific purpose.",
+  displayName: "Appropriation",
+  pluralDisplayName: "Appropriations",
+  description: "A single budget line-item (appropriation) within a budget book, representing authorized spending for a specific purpose.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     lineItemCode: str(),
-    allocatedAmountYen: dbl(),
+    allocatedAmount: dbl(),
     purposeDescription: str(),
-    isCarriedForward: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    spendingCategory: str(),
+    ingestedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -129,23 +181,27 @@ export const objAppropriation = defineObject({
 
 export const objContract = defineObject({
   apiName: "Contract",
-  displayName: "契約",
-  pluralDisplayName: "契約s",
-  description: "A government contract or procurement agreement derived from public procurement data.",
+  displayName: "Contract",
+  pluralDisplayName: "Contracts",
+  description: "A government contract awarded by a ministry or agency, derived from EDINET or ministry procurement portals.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     contractNumber: str(),
-    contractedAmountYen: dbl(),
-    procuringEntity: str(),
-    awardDate: ts(),
-    sourceAdapter: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    awardingEntity: str(),
+    contractAmount: dbl(),
+    contractType: str(),
+    awardedAt: ts(),
+    sourceUrl: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,23 +209,27 @@ export const objContract = defineObject({
 
 export const objSubsidyGrant = defineObject({
   apiName: "SubsidyGrant",
-  displayName: "補助金",
-  pluralDisplayName: "補助金s",
-  description: "A subsidy or grant payment record from government subsidy databases.",
+  displayName: "Subsidy Grant",
+  pluralDisplayName: "Subsidy Grants",
+  description: "A subsidy or grant payment made by a government entity to a recipient, as published in subsidy disclosure databases.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    grantProgramCode: str(),
-    grantedAmountYen: dbl(),
+    grantProgramName: str(),
     recipientName: str(),
-    paymentDate: ts(),
-    isPubliclyDisclosed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    grantAmount: dbl(),
+    grantingEntity: str(),
+    disclosedAt: ts(),
+    isPublished: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -177,23 +237,27 @@ export const objSubsidyGrant = defineObject({
 
 export const objAuditFinding = defineObject({
   apiName: "AuditFinding",
-  displayName: "検査指摘",
-  pluralDisplayName: "検査指摘s",
-  description: "An audit finding from the Board of Audit (会計検査院) identifying irregularities or inefficiencies in public spending.",
+  displayName: "Audit Finding",
+  pluralDisplayName: "Audit Findings",
+  description: "An audit finding issued by the Board of Audit (Kaishiken-in) regarding irregularities or inefficiencies in government spending.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     findingCode: str(),
-    severityLevel: int(),
-    affectedAmountYen: dbl(),
-    auditReportDate: ts(),
-    findingSummary: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    severityLevel: str(),
+    affectedAmount: dbl(),
+    findingDescription: str(),
+    reportedAt: ts(),
+    isResolved: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -201,22 +265,26 @@ export const objAuditFinding = defineObject({
 
 export const objBeneficialOwner = defineObject({
   apiName: "BeneficialOwner",
-  displayName: "受益者",
-  pluralDisplayName: "受益者s",
-  description: "An entity or individual identified as a beneficial owner of government funds through contracts or subsidies.",
+  displayName: "Beneficial Owner",
+  pluralDisplayName: "Beneficial Owners",
+  description: "A beneficial owner identified through Legal Affairs Bureau (Homusho) corporate registry disclosures linked to government contracts or subsidies.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     ownerName: str(),
-    registrationNumber: str(),
-    ownerType: str(),
+    ownershipPercentage: dbl(),
+    registryNumber: str(),
+    verifiedAt: ts(),
     isVerified: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -250,18 +318,18 @@ export const linkAppropriationFundsContract = defineLink({
   one: {
     object: objAppropriation,
     metadata: {
-      apiName: "fundedContracts",
-      displayName: "fundedContracts",
-      pluralDisplayName: "fundedContracts",
+      apiName: "contracts",
+      displayName: "contracts",
+      pluralDisplayName: "contracts",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objContract,
     metadata: {
-      apiName: "fundingAppropriation",
-      displayName: "fundingAppropriation",
-      pluralDisplayName: "fundingAppropriation",
+      apiName: "appropriation",
+      displayName: "appropriation",
+      pluralDisplayName: "appropriation",
       visibility: "NORMAL",
     },
   },
@@ -273,26 +341,26 @@ export const linkAppropriationFundsSubsidyGrant = defineLink({
   one: {
     object: objAppropriation,
     metadata: {
-      apiName: "fundedSubsidyGrants",
-      displayName: "fundedSubsidyGrants",
-      pluralDisplayName: "fundedSubsidyGrants",
+      apiName: "subsidyGrants",
+      displayName: "subsidyGrants",
+      pluralDisplayName: "subsidyGrants",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objSubsidyGrant,
     metadata: {
-      apiName: "fundingAppropriation",
-      displayName: "fundingAppropriation",
-      pluralDisplayName: "fundingAppropriation",
+      apiName: "appropriation",
+      displayName: "appropriation",
+      pluralDisplayName: "appropriation",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkContractIdentifiesBeneficialOwner = defineLink({
-  apiName: "contractIdentifiesBeneficialOwner",
+export const linkContractHasBeneficialOwner = defineLink({
+  apiName: "contractHasBeneficialOwner",
   one: {
     object: objContract,
     metadata: {
@@ -314,40 +382,86 @@ export const linkContractIdentifiesBeneficialOwner = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSubsidyGrantIdentifiesBeneficialOwner = defineLink({
-  apiName: "subsidyGrantIdentifiesBeneficialOwner",
+export const linkAuditFindingReferencesAppropriation = defineLink({
+  apiName: "auditFindingReferencesAppropriation",
   one: {
-    object: objSubsidyGrant,
+    object: objAuditFinding,
     metadata: {
-      apiName: "beneficialOwners",
-      displayName: "beneficialOwners",
-      pluralDisplayName: "beneficialOwners",
+      apiName: "referencedAppropriations",
+      displayName: "referencedAppropriations",
+      pluralDisplayName: "referencedAppropriations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBeneficialOwner,
+    object: objAppropriation,
     metadata: {
-      apiName: "subsidyGrant",
-      displayName: "subsidyGrant",
-      pluralDisplayName: "subsidyGrant",
+      apiName: "auditFinding",
+      displayName: "auditFinding",
+      pluralDisplayName: "auditFinding",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "jpFiscalToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "jpFiscalGovernedRecords",
+      displayName: "jpFiscalGovernedRecords",
+      pluralDisplayName: "jpFiscalGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBudgetBook,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "jpFiscalToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "jpFiscalDomainItems",
+      displayName: "jpFiscalDomainItems",
+      pluralDisplayName: "jpFiscalDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBudgetBook,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionIngestBudgetBook = defineCreateObjectAction({
   objectType: objBudgetBook,
   apiName: "ingest-budget-book",
-  displayName: "予算帳取込",
-  description: "Ingest a new budget book record from a government open-data source, normalizing fiscal year and ministry fields.",
+  displayName: "Ingest Budget Book",
+  description: "Ingest a new budget book from a ministry or agency public source, normalizing fiscal year and amount fields.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     fiscalYear: reqInt(),
     issuingMinistry: reqStr(),
-    totalAppropriationYen: reqDbl(),
+    totalBudgetAmount: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,54 +471,16 @@ export const actionIngestBudgetBook = defineCreateObjectAction({
 });
 
 export const actionLinkAppropriationToContract = defineCreateObjectAction({
-  objectType: objAppropriation,
+  objectType: objContract,
   apiName: "link-appropriation-to-contract",
-  displayName: "配分と契約の紐付け",
-  description: "Establish a funding link between an appropriation line-item and a contract awarded under that appropriation.",
+  displayName: "Link Appropriation to Contract",
+  description: "Create a link between an appropriation and a contract, establishing the fund-flow trace from budget to procurement.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    lineItemCode: reqStr(),
-    allocatedAmountYen: reqDbl(),
-    purposeDescription: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionFlagAuditFindingSeverity = defineCreateObjectAction({
-  objectType: objAuditFinding,
-  apiName: "flag-audit-finding-severity",
-  displayName: "検査指摘重大度設定",
-  description: "Set or update the severity level of an audit finding based on the affected amount and nature of irregularity.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    findingCode: reqStr(),
-    severityLevel: reqInt(),
-    affectedAmountYen: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionVerifyBeneficialOwner = defineCreateObjectAction({
-  objectType: objBeneficialOwner,
-  apiName: "verify-beneficial-owner",
-  displayName: "受益者確認",
-  description: "Mark a beneficial owner record as verified against the National Tax Agency corporate registry (法人番号).",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    ownerName: reqStr(),
-    registrationNumber: reqStr(),
-    ownerType: reqStr(),
+    contractNumber: reqStr(),
+    awardingEntity: reqStr(),
+    contractAmount: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,14 +492,52 @@ export const actionVerifyBeneficialOwner = defineCreateObjectAction({
 export const actionPublishSubsidyGrantDisclosure = defineCreateObjectAction({
   objectType: objSubsidyGrant,
   apiName: "publish-subsidy-grant-disclosure",
-  displayName: "補助金公表",
-  description: "Mark a subsidy grant record as publicly disclosed in accordance with government transparency obligations.",
+  displayName: "Publish Subsidy Grant Disclosure",
+  description: "Mark a subsidy grant record as published in the official disclosure database and set the disclosure timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    grantProgramCode: reqStr(),
-    grantedAmountYen: reqDbl(),
+    grantProgramName: reqStr(),
     recipientName: reqStr(),
+    grantAmount: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionVerifyBeneficialOwner = defineCreateObjectAction({
+  objectType: objBeneficialOwner,
+  apiName: "verify-beneficial-owner",
+  displayName: "Verify Beneficial Owner",
+  description: "Verify a beneficial owner record against the Legal Affairs Bureau corporate registry and update verification status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    ownerName: reqStr(),
+    ownershipPercentage: reqDbl(),
+    registryNumber: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionFlagAuditFindingSeverity = defineCreateObjectAction({
+  objectType: objAuditFinding,
+  apiName: "flag-audit-finding-severity",
+  displayName: "Flag Audit Finding Severity",
+  description: "Update the severity level of an audit finding based on the Board of Audit classification.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    findingCode: reqStr(),
+    severityLevel: reqStr(),
+    affectedAmount: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

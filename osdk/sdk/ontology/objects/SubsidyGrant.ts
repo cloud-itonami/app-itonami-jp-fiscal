@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Appropriation } from './Appropriation.js';
-import type { BeneficialOwner } from './BeneficialOwner.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +17,46 @@ import type {
 
 export namespace SubsidyGrant {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'disclosedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grantedAmountYen'
-    | 'grantProgramCode'
-    | 'isPubliclyDisclosed'
-    | 'paymentDate'
+    | 'grantAmount'
+    | 'grantingEntity'
+    | 'grantProgramName'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'recipientName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly beneficialOwners: BeneficialOwner.ObjectSet;
-    readonly fundingAppropriation: $SingleLinkAccessor<Appropriation>;
+    readonly appropriation: $SingleLinkAccessor<Appropriation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DisclosedAt'
+     */
+    readonly disclosedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -70,33 +84,45 @@ export namespace SubsidyGrant {
     /**
      *   property status: active
      *
-     *   display name: 'GrantedAmountYen'
+     *   display name: 'GrantAmount'
      */
-    readonly grantedAmountYen: $PropType['double'] | undefined;
+    readonly grantAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GrantProgramCode'
+     *   display name: 'GrantingEntity'
      */
-    readonly grantProgramCode: $PropType['string'] | undefined;
+    readonly grantingEntity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPubliclyDisclosed'
+     *   display name: 'GrantProgramName'
      */
-    readonly isPubliclyDisclosed: $PropType['boolean'] | undefined;
+    readonly grantProgramName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PaymentDate'
+     *   display name: 'IsPublished'
      */
-    readonly paymentDate: $PropType['timestamp'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RecipientName'
      */
     readonly recipientName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +165,8 @@ export interface SubsidyGrant extends $ObjectTypeDefinition {
     strictProps: SubsidyGrant.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SubsidyGrant';
-    description: 'A subsidy or grant payment record from government subsidy databases.';
-    displayName: '補助金';
+    description: 'A subsidy or grant payment made by a government entity to a recipient, as published in subsidy disclosure databases.';
+    displayName: 'Subsidy Grant';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +174,13 @@ export interface SubsidyGrant extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      beneficialOwners: $ObjectMetadata.Link<BeneficialOwner, true>;
-      fundingAppropriation: $ObjectMetadata.Link<Appropriation, false>;
+      appropriation: $ObjectMetadata.Link<Appropriation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +189,21 @@ export interface SubsidyGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DisclosedAt'
+       */
+      disclosedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,33 +231,45 @@ export interface SubsidyGrant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantedAmountYen'
+       *   display name: 'GrantAmount'
        */
-      grantedAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      grantAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GrantProgramCode'
+       *   display name: 'GrantingEntity'
        */
-      grantProgramCode: $PropertyDef<'string', 'nullable', 'single'>;
+      grantingEntity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPubliclyDisclosed'
+       *   display name: 'GrantProgramName'
        */
-      isPubliclyDisclosed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      grantProgramName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PaymentDate'
+       *   display name: 'IsPublished'
        */
-      paymentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RecipientName'
        */
       recipientName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

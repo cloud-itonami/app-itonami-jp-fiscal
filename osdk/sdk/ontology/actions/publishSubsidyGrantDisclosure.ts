@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSubsidyGrantDisclosure {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
+      type: 'timestamp';
+    };
+    disclosedAt: {
+      displayName: 'DisclosedAt';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,34 +53,46 @@ export namespace publishSubsidyGrantDisclosure {
       nullable: false;
       type: 'string';
     };
-    grantedAmountYen: {
-      displayName: 'GrantedAmountYen';
+    grantAmount: {
+      displayName: 'GrantAmount';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    grantProgramCode: {
-      displayName: 'GrantProgramCode';
+    grantingEntity: {
+      displayName: 'GrantingEntity';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    grantProgramName: {
+      displayName: 'GrantProgramName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isPubliclyDisclosed: {
-      displayName: 'IsPubliclyDisclosed';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    paymentDate: {
-      displayName: 'PaymentDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
     recipientName: {
       displayName: 'RecipientName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,10 +110,14 @@ export namespace publishSubsidyGrantDisclosure {
   };
 
   /**
-   * Mark a subsidy grant record as publicly disclosed in accordance with government transparency obligations.
+   * Mark a subsidy grant record as published in the official disclosure database and set the disclosure timestamp.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly disclosedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +127,19 @@ export namespace publishSubsidyGrantDisclosure {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly grantedAmountYen: ActionParam.PrimitiveType<'double'>;
+    readonly grantAmount: ActionParam.PrimitiveType<'double'>;
 
-    readonly grantProgramCode: ActionParam.PrimitiveType<'string'>;
+    readonly grantingEntity?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly isPubliclyDisclosed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly grantProgramName: ActionParam.PrimitiveType<'string'>;
 
-    readonly paymentDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly recipientName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace publishSubsidyGrantDisclosure {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a subsidy grant record as publicly disclosed in accordance with government transparency obligations.
+     * Mark a subsidy grant record as published in the official disclosure database and set the disclosure timestamp.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSubsidyGrantDisclosure.Params,
@@ -132,30 +164,34 @@ export namespace publishSubsidyGrantDisclosure {
 }
 
 /**
- * Mark a subsidy grant record as publicly disclosed in accordance with government transparency obligations.
+ * Mark a subsidy grant record as published in the official disclosure database and set the disclosure timestamp.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [disclosedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} grantedAmountYen
- * @param {ActionParam.PrimitiveType<"string">} grantProgramCode
- * @param {ActionParam.PrimitiveType<"boolean">} [isPubliclyDisclosed]
- * @param {ActionParam.PrimitiveType<"timestamp">} [paymentDate]
+ * @param {ActionParam.PrimitiveType<"double">} grantAmount
+ * @param {ActionParam.PrimitiveType<"string">} [grantingEntity]
+ * @param {ActionParam.PrimitiveType<"string">} grantProgramName
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} recipientName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSubsidyGrantDisclosure extends ActionDefinition<publishSubsidyGrantDisclosure.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSubsidyGrantDisclosure';
-    description: 'Mark a subsidy grant record as publicly disclosed in accordance with government transparency obligations.';
-    displayName: '補助金公表';
+    description: 'Mark a subsidy grant record as published in the official disclosure database and set the disclosure timestamp.';
+    displayName: 'Publish Subsidy Grant Disclosure';
     modifiedEntities: {
       SubsidyGrant: {
         created: true;

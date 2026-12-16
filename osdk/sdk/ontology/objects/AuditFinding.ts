@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Appropriation } from './Appropriation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +17,40 @@ import type {
 
 export namespace AuditFinding {
   export type PropertyKeys =
-    | 'affectedAmountYen'
-    | 'auditReportDate'
+    | 'affectedAmount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'findingCode'
-    | 'findingSummary'
+    | 'findingDescription'
     | 'governanceStatus'
+    | 'isResolved'
+    | 'ontologyVerificationState'
+    | 'reportedAt'
+    | 'repositoryAnchorId'
     | 'severityLevel'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly referencedAppropriations: Appropriation.ObjectSet;
+  }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AffectedAmountYen'
+     *   display name: 'AffectedAmount'
      */
-    readonly affectedAmountYen: $PropType['double'] | undefined;
+    readonly affectedAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AuditReportDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly auditReportDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +84,9 @@ export namespace AuditFinding {
     /**
      *   property status: active
      *
-     *   display name: 'FindingSummary'
+     *   display name: 'FindingDescription'
      */
-    readonly findingSummary: $PropType['string'] | undefined;
+    readonly findingDescription: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +96,33 @@ export namespace AuditFinding {
     /**
      *   property status: active
      *
+     *   display name: 'IsResolved'
+     */
+    readonly isResolved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReportedAt'
+     */
+    readonly reportedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SeverityLevel'
      */
-    readonly severityLevel: $PropType['integer'] | undefined;
+    readonly severityLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,8 +165,8 @@ export interface AuditFinding extends $ObjectTypeDefinition {
     strictProps: AuditFinding.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AuditFinding';
-    description: 'An audit finding from the Board of Audit (会計検査院) identifying irregularities or inefficiencies in public spending.';
-    displayName: '検査指摘';
+    description: 'An audit finding issued by the Board of Audit (Kaishiken-in) regarding irregularities or inefficiencies in government spending.';
+    displayName: 'Audit Finding';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,12 +174,14 @@ export interface AuditFinding extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      referencedAppropriations: $ObjectMetadata.Link<Appropriation, true>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
@@ -156,15 +189,15 @@ export interface AuditFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AffectedAmountYen'
+       *   display name: 'AffectedAmount'
        */
-      affectedAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      affectedAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AuditReportDate'
+       *   display name: 'CanonicalTargetId'
        */
-      auditReportDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,9 +231,9 @@ export interface AuditFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FindingSummary'
+       *   display name: 'FindingDescription'
        */
-      findingSummary: $PropertyDef<'string', 'nullable', 'single'>;
+      findingDescription: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,9 +243,33 @@ export interface AuditFinding extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsResolved'
+       */
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReportedAt'
+       */
+      reportedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SeverityLevel'
        */
-      severityLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      severityLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
