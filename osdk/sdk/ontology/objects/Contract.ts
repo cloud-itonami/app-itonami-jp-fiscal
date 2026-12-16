@@ -18,43 +18,65 @@ import type {
 
 export namespace Contract {
   export type PropertyKeys =
-    | 'awardDate'
-    | 'contractedAmountYen'
+    | 'awardedAt'
+    | 'awardingEntity'
+    | 'canonicalTargetId'
+    | 'contractAmount'
     | 'contractNumber'
+    | 'contractType'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'procuringEntity'
-    | 'sourceAdapter'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly appropriation: $SingleLinkAccessor<Appropriation>;
     readonly beneficialOwners: BeneficialOwner.ObjectSet;
-    readonly fundingAppropriation: $SingleLinkAccessor<Appropriation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AwardDate'
+     *   display name: 'AwardedAt'
      */
-    readonly awardDate: $PropType['timestamp'] | undefined;
+    readonly awardedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ContractedAmountYen'
+     *   display name: 'AwardingEntity'
      */
-    readonly contractedAmountYen: $PropType['double'] | undefined;
+    readonly awardingEntity: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractAmount'
+     */
+    readonly contractAmount: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ContractNumber'
      */
     readonly contractNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContractType'
+     */
+    readonly contractType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +110,21 @@ export namespace Contract {
     /**
      *   property status: active
      *
-     *   display name: 'ProcuringEntity'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly procuringEntity: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceAdapter'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceAdapter: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceUrl'
+     */
+    readonly sourceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +167,8 @@ export interface Contract extends $ObjectTypeDefinition {
     strictProps: Contract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Contract';
-    description: 'A government contract or procurement agreement derived from public procurement data.';
-    displayName: '契約';
+    description: 'A government contract awarded by a ministry or agency, derived from EDINET or ministry procurement portals.';
+    displayName: 'Contract';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +176,14 @@ export interface Contract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      appropriation: $ObjectMetadata.Link<Appropriation, false>;
       beneficialOwners: $ObjectMetadata.Link<BeneficialOwner, true>;
-      fundingAppropriation: $ObjectMetadata.Link<Appropriation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +192,39 @@ export interface Contract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AwardDate'
+       *   display name: 'AwardedAt'
        */
-      awardDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      awardedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ContractedAmountYen'
+       *   display name: 'AwardingEntity'
        */
-      contractedAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      awardingEntity: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractAmount'
+       */
+      contractAmount: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ContractNumber'
        */
       contractNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContractType'
+       */
+      contractType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +258,21 @@ export interface Contract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProcuringEntity'
+       *   display name: 'OntologyVerificationState'
        */
-      procuringEntity: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceAdapter'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceAdapter: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceUrl'
+       */
+      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

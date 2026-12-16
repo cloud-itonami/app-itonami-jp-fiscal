@@ -4,6 +4,7 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BudgetBook } from './BudgetBook.js';
 import type { Contract } from './Contract.js';
 import type { SubsidyGrant } from './SubsidyGrant.js';
+import type { AuditFinding } from './AuditFinding.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +20,42 @@ import type {
 
 export namespace Appropriation {
   export type PropertyKeys =
-    | 'allocatedAmountYen'
+    | 'allocatedAmount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCarriedForward'
+    | 'ingestedAt'
     | 'lineItemCode'
+    | 'ontologyVerificationState'
     | 'purposeDescription'
+    | 'repositoryAnchorId'
+    | 'spendingCategory'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly auditFinding: $SingleLinkAccessor<AuditFinding>;
     readonly budgetBook: $SingleLinkAccessor<BudgetBook>;
-    readonly fundedContracts: Contract.ObjectSet;
-    readonly fundedSubsidyGrants: SubsidyGrant.ObjectSet;
+    readonly contracts: Contract.ObjectSet;
+    readonly subsidyGrants: SubsidyGrant.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllocatedAmountYen'
+     *   display name: 'AllocatedAmount'
      */
-    readonly allocatedAmountYen: $PropType['double'] | undefined;
+    readonly allocatedAmount: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +89,9 @@ export namespace Appropriation {
     /**
      *   property status: active
      *
-     *   display name: 'IsCarriedForward'
+     *   display name: 'IngestedAt'
      */
-    readonly isCarriedForward: $PropType['boolean'] | undefined;
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +101,27 @@ export namespace Appropriation {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PurposeDescription'
      */
     readonly purposeDescription: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SpendingCategory'
+     */
+    readonly spendingCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,8 +164,8 @@ export interface Appropriation extends $ObjectTypeDefinition {
     strictProps: Appropriation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Appropriation';
-    description: 'A single line-item appropriation within a budget book, representing allocated funds to a specific purpose.';
-    displayName: '配分';
+    description: 'A single budget line-item (appropriation) within a budget book, representing authorized spending for a specific purpose.';
+    displayName: 'Appropriation';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,15 +173,16 @@ export interface Appropriation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      auditFinding: $ObjectMetadata.Link<AuditFinding, false>;
       budgetBook: $ObjectMetadata.Link<BudgetBook, false>;
-      fundedContracts: $ObjectMetadata.Link<Contract, true>;
-      fundedSubsidyGrants: $ObjectMetadata.Link<SubsidyGrant, true>;
+      contracts: $ObjectMetadata.Link<Contract, true>;
+      subsidyGrants: $ObjectMetadata.Link<SubsidyGrant, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +191,15 @@ export interface Appropriation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllocatedAmountYen'
+       *   display name: 'AllocatedAmount'
        */
-      allocatedAmountYen: $PropertyDef<'double', 'nullable', 'single'>;
+      allocatedAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +233,9 @@ export interface Appropriation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCarriedForward'
+       *   display name: 'IngestedAt'
        */
-      isCarriedForward: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,9 +245,27 @@ export interface Appropriation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PurposeDescription'
        */
       purposeDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SpendingCategory'
+       */
+      spendingCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

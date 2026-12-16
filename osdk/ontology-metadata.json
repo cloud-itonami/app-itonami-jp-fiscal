@@ -2,8 +2,8 @@
   "actionTypes": {
     "flag-audit-finding-severity": {
       "apiName": "flag-audit-finding-severity",
-      "description": "Set or update the severity level of an audit finding based on the affected amount and nature of irregularity.",
-      "displayName": "検査指摘重大度設定",
+      "description": "Update the severity level of an audit finding based on the Board of Audit classification.",
+      "displayName": "Flag Audit Finding Severity",
       "operations": [
         {
           "objectTypeApiName": "AuditFinding",
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "affectedAmountYen": {
+        "affectedAmount": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "AffectedAmountYen",
+          "displayName": "AffectedAmount",
           "required": true,
           "typeClasses": []
         },
-        "auditReportDate": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AuditReportDate",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -92,12 +92,12 @@
           "required": true,
           "typeClasses": []
         },
-        "findingSummary": {
+        "findingDescription": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FindingSummary",
+          "displayName": "FindingDescription",
           "required": false,
           "typeClasses": []
         },
@@ -136,9 +136,45 @@
             }
           }
         },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "reportedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReportedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "severityLevel": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
           "displayName": "SeverityLevel",
@@ -169,8 +205,8 @@
     },
     "ingest-budget-book": {
       "apiName": "ingest-budget-book",
-      "description": "Ingest a new budget book record from a government open-data source, normalizing fiscal year and ministry fields.",
-      "displayName": "予算帳取込",
+      "description": "Ingest a new budget book from a ministry or agency public source, normalizing fiscal year and amount fields.",
+      "displayName": "Ingest Budget Book",
       "operations": [
         {
           "objectTypeApiName": "BudgetBook",
@@ -178,6 +214,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -285,6 +330,15 @@
           "required": false,
           "typeClasses": []
         },
+        "isProvisional": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsProvisional",
+          "required": false,
+          "typeClasses": []
+        },
         "issuingMinistry": {
           "dataType": {
             "type": "string"
@@ -292,6 +346,24 @@
           "description": "",
           "displayName": "IssuingMinistry",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sourceUrl": {
@@ -303,12 +375,12 @@
           "required": false,
           "typeClasses": []
         },
-        "totalAppropriationYen": {
+        "totalBudgetAmount": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "TotalAppropriationYen",
+          "displayName": "TotalBudgetAmount",
           "required": true,
           "typeClasses": []
         },
@@ -336,22 +408,67 @@
     },
     "link-appropriation-to-contract": {
       "apiName": "link-appropriation-to-contract",
-      "description": "Establish a funding link between an appropriation line-item and a contract awarded under that appropriation.",
-      "displayName": "配分と契約の紐付け",
+      "description": "Create a link between an appropriation and a contract, establishing the fund-flow trace from budget to procurement.",
+      "displayName": "Link Appropriation to Contract",
       "operations": [
         {
-          "objectTypeApiName": "Appropriation",
+          "objectTypeApiName": "Contract",
           "type": "createObject"
         }
       ],
       "parameters": {
-        "allocatedAmountYen": {
+        "awardedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AwardedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "awardingEntity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AwardingEntity",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contractAmount": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "AllocatedAmountYen",
+          "displayName": "ContractAmount",
           "required": true,
+          "typeClasses": []
+        },
+        "contractNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "contractType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContractType",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -443,31 +560,31 @@
             }
           }
         },
-        "isCarriedForward": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsCarriedForward",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "lineItemCode": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "LineItemCode",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
-        "purposeDescription": {
+        "sourceUrl": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PurposeDescription",
-          "required": true,
+          "displayName": "SourceUrl",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -494,8 +611,8 @@
     },
     "publish-subsidy-grant-disclosure": {
       "apiName": "publish-subsidy-grant-disclosure",
-      "description": "Mark a subsidy grant record as publicly disclosed in accordance with government transparency obligations.",
-      "displayName": "補助金公表",
+      "description": "Mark a subsidy grant record as published in the official disclosure database and set the disclosure timestamp.",
+      "displayName": "Publish Subsidy Grant Disclosure",
       "operations": [
         {
           "objectTypeApiName": "SubsidyGrant",
@@ -503,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -510,6 +636,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "disclosedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DisclosedAt",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -592,39 +727,48 @@
             }
           }
         },
-        "grantProgramCode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GrantProgramCode",
-          "required": true,
-          "typeClasses": []
-        },
-        "grantedAmountYen": {
+        "grantAmount": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "GrantedAmountYen",
+          "displayName": "GrantAmount",
           "required": true,
           "typeClasses": []
         },
-        "isPubliclyDisclosed": {
+        "grantProgramName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GrantProgramName",
+          "required": true,
+          "typeClasses": []
+        },
+        "grantingEntity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GrantingEntity",
+          "required": false,
+          "typeClasses": []
+        },
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPubliclyDisclosed",
+          "displayName": "IsPublished",
           "required": false,
           "typeClasses": []
         },
-        "paymentDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PaymentDate",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -635,6 +779,15 @@
           "description": "",
           "displayName": "RecipientName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -661,8 +814,8 @@
     },
     "verify-beneficial-owner": {
       "apiName": "verify-beneficial-owner",
-      "description": "Mark a beneficial owner record as verified against the National Tax Agency corporate registry (法人番号).",
-      "displayName": "受益者確認",
+      "description": "Verify a beneficial owner record against the Legal Affairs Bureau corporate registry and update verification status.",
+      "displayName": "Verify Beneficial Owner",
       "operations": [
         {
           "objectTypeApiName": "BeneficialOwner",
@@ -670,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -768,6 +930,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "ownerName": {
           "dataType": {
             "type": "string"
@@ -777,22 +948,31 @@
           "required": true,
           "typeClasses": []
         },
-        "ownerType": {
+        "ownershipPercentage": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "OwnerType",
+          "displayName": "OwnershipPercentage",
           "required": true,
           "typeClasses": []
         },
-        "registrationNumber": {
+        "registryNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegistrationNumber",
+          "displayName": "RegistryNumber",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -812,6 +992,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "verifiedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "VerifiedAt",
+          "required": false,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.verify-beneficial-owner",
@@ -820,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-jp-fiscal under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Appropriation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -948,19 +1129,28 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "fundedContracts",
+          "apiName": "contracts",
           "cardinality": "MANY",
-          "displayName": "fundedContracts",
+          "displayName": "contracts",
           "linkTypeRid": "ri.Appropriation.appropriation-funds-contract.Contract",
           "objectTypeApiName": "Contract",
           "status": "ACTIVE"
         },
         {
-          "apiName": "fundedSubsidyGrants",
+          "apiName": "subsidyGrants",
           "cardinality": "MANY",
-          "displayName": "fundedSubsidyGrants",
+          "displayName": "subsidyGrants",
           "linkTypeRid": "ri.Appropriation.appropriation-funds-subsidy-grant.SubsidyGrant",
           "objectTypeApiName": "SubsidyGrant",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "auditFinding",
+          "cardinality": "ONE",
+          "displayName": "auditFinding",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.AuditFinding.audit-finding-references-appropriation.Appropriation",
+          "objectTypeApiName": "AuditFinding",
           "status": "ACTIVE"
         }
       ],
@@ -968,8 +1158,8 @@
         "aliases": [],
         "apiName": "Appropriation",
         "datasources": [],
-        "description": "A single line-item appropriation within a budget book, representing allocated funds to a specific purpose.",
-        "displayName": "配分",
+        "description": "A single budget line-item (appropriation) within a budget book, representing authorized spending for a specific purpose.",
+        "displayName": "Appropriation",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -978,12 +1168,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allocatedAmountYen": {
+          "allocatedAmount": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "AllocatedAmountYen",
-            "rid": "ri.Appropriation.allocatedAmountYen",
+            "displayName": "AllocatedAmount",
+            "rid": "ri.Appropriation.allocatedAmount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Appropriation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1050,12 +1252,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCarriedForward": {
+          "ingestedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsCarriedForward",
-            "rid": "ri.Appropriation.isCarriedForward",
+            "displayName": "IngestedAt",
+            "rid": "ri.Appropriation.ingestedAt",
             "status": {
               "type": "active"
             },
@@ -1074,12 +1276,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Appropriation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "purposeDescription": {
             "dataType": {
               "type": "string"
             },
             "displayName": "PurposeDescription",
             "rid": "ri.Appropriation.purposeDescription",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Appropriation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "spendingCategory": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SpendingCategory",
+            "rid": "ri.Appropriation.spendingCategory",
             "status": {
               "type": "active"
             },
@@ -1120,20 +1358,29 @@
     "AuditFinding": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "referencedAppropriations",
+          "cardinality": "MANY",
+          "displayName": "referencedAppropriations",
+          "linkTypeRid": "ri.AuditFinding.audit-finding-references-appropriation.Appropriation",
+          "objectTypeApiName": "Appropriation",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "AuditFinding",
         "datasources": [],
-        "description": "An audit finding from the Board of Audit (会計検査院) identifying irregularities or inefficiencies in public spending.",
-        "displayName": "検査指摘",
+        "description": "An audit finding issued by the Board of Audit (Kaishiken-in) regarding irregularities or inefficiencies in government spending.",
+        "displayName": "Audit Finding",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1142,24 +1389,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "affectedAmountYen": {
+          "affectedAmount": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "AffectedAmountYen",
-            "rid": "ri.AuditFinding.affectedAmountYen",
+            "displayName": "AffectedAmount",
+            "rid": "ri.AuditFinding.affectedAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "auditReportDate": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AuditReportDate",
-            "rid": "ri.AuditFinding.auditReportDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AuditFinding.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1226,12 +1473,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "findingSummary": {
+          "findingDescription": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FindingSummary",
-            "rid": "ri.AuditFinding.findingSummary",
+            "displayName": "FindingDescription",
+            "rid": "ri.AuditFinding.findingDescription",
             "status": {
               "type": "active"
             },
@@ -1250,9 +1497,57 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.AuditFinding.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AuditFinding.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportedAt",
+            "rid": "ri.AuditFinding.reportedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AuditFinding.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "severityLevel": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
             "displayName": "SeverityLevel",
             "rid": "ri.AuditFinding.severityLevel",
@@ -1296,7 +1591,7 @@
     "BeneficialOwner": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1309,17 +1604,8 @@
           "cardinality": "ONE",
           "displayName": "contract",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Contract.contract-identifies-beneficial-owner.BeneficialOwner",
+          "linkTypeRid": "ri.Contract.contract-has-beneficial-owner.BeneficialOwner",
           "objectTypeApiName": "Contract",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "subsidyGrant",
-          "cardinality": "ONE",
-          "displayName": "subsidyGrant",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SubsidyGrant.subsidy-grant-identifies-beneficial-owner.BeneficialOwner",
-          "objectTypeApiName": "SubsidyGrant",
           "status": "ACTIVE"
         }
       ],
@@ -1327,8 +1613,8 @@
         "aliases": [],
         "apiName": "BeneficialOwner",
         "datasources": [],
-        "description": "An entity or individual identified as a beneficial owner of government funds through contracts or subsidies.",
-        "displayName": "受益者",
+        "description": "A beneficial owner identified through Legal Affairs Bureau (Homusho) corporate registry disclosures linked to government contracts or subsidies.",
+        "displayName": "Beneficial Owner",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1337,6 +1623,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BeneficialOwner.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1409,6 +1707,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BeneficialOwner.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ownerName": {
             "dataType": {
               "type": "string"
@@ -1421,24 +1731,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ownerType": {
+          "ownershipPercentage": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "OwnerType",
-            "rid": "ri.BeneficialOwner.ownerType",
+            "displayName": "OwnershipPercentage",
+            "rid": "ri.BeneficialOwner.ownershipPercentage",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registrationNumber": {
+          "registryNumber": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegistrationNumber",
-            "rid": "ri.BeneficialOwner.registrationNumber",
+            "displayName": "RegistryNumber",
+            "rid": "ri.BeneficialOwner.registryNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BeneficialOwner.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1468,6 +1790,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "verifiedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "VerifiedAt",
+            "rid": "ri.BeneficialOwner.verifiedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.BeneficialOwner",
@@ -1479,7 +1813,7 @@
     "BudgetBook": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1494,6 +1828,24 @@
           "linkTypeRid": "ri.BudgetBook.budget-book-contains-appropriation.Appropriation",
           "objectTypeApiName": "Appropriation",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.jp-fiscal-to-repository-anchor.BudgetBook",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.jp-fiscal-to-canonical-parent.BudgetBook",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
@@ -1501,7 +1853,7 @@
         "apiName": "BudgetBook",
         "datasources": [],
         "description": "A fiscal-year budget book published by a Japanese ministry or agency, containing line-item appropriations.",
-        "displayName": "予算帳",
+        "displayName": "Budget Book",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1510,6 +1862,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BudgetBook.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1594,12 +1958,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isProvisional": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsProvisional",
+            "rid": "ri.BudgetBook.isProvisional",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "issuingMinistry": {
             "dataType": {
               "type": "string"
             },
             "displayName": "IssuingMinistry",
             "rid": "ri.BudgetBook.issuingMinistry",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BudgetBook.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BudgetBook.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1618,12 +2018,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "totalAppropriationYen": {
+          "totalBudgetAmount": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "TotalAppropriationYen",
-            "rid": "ri.BudgetBook.totalAppropriationYen",
+            "displayName": "TotalBudgetAmount",
+            "rid": "ri.BudgetBook.totalBudgetAmount",
             "status": {
               "type": "active"
             },
@@ -1664,7 +2064,7 @@
     "Contract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1673,9 +2073,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "fundingAppropriation",
+          "apiName": "appropriation",
           "cardinality": "ONE",
-          "displayName": "fundingAppropriation",
+          "displayName": "appropriation",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.Appropriation.appropriation-funds-contract.Contract",
           "objectTypeApiName": "Appropriation",
@@ -1685,7 +2085,7 @@
           "apiName": "beneficialOwners",
           "cardinality": "MANY",
           "displayName": "beneficialOwners",
-          "linkTypeRid": "ri.Contract.contract-identifies-beneficial-owner.BeneficialOwner",
+          "linkTypeRid": "ri.Contract.contract-has-beneficial-owner.BeneficialOwner",
           "objectTypeApiName": "BeneficialOwner",
           "status": "ACTIVE"
         }
@@ -1694,8 +2094,8 @@
         "aliases": [],
         "apiName": "Contract",
         "datasources": [],
-        "description": "A government contract or procurement agreement derived from public procurement data.",
-        "displayName": "契約",
+        "description": "A government contract awarded by a ministry or agency, derived from EDINET or ministry procurement portals.",
+        "displayName": "Contract",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1704,12 +2104,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "awardDate": {
+          "awardedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AwardDate",
-            "rid": "ri.Contract.awardDate",
+            "displayName": "AwardedAt",
+            "rid": "ri.Contract.awardedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "awardingEntity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "AwardingEntity",
+            "rid": "ri.Contract.awardingEntity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Contract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contractAmount": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ContractAmount",
+            "rid": "ri.Contract.contractAmount",
             "status": {
               "type": "active"
             },
@@ -1728,12 +2164,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "contractedAmountYen": {
+          "contractType": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ContractedAmountYen",
-            "rid": "ri.Contract.contractedAmountYen",
+            "displayName": "ContractType",
+            "rid": "ri.Contract.contractType",
             "status": {
               "type": "active"
             },
@@ -1800,24 +2236,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "procuringEntity": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProcuringEntity",
-            "rid": "ri.Contract.procuringEntity",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Contract.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceAdapter": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceAdapter",
-            "rid": "ri.Contract.sourceAdapter",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Contract.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceUrl",
+            "rid": "ri.Contract.sourceUrl",
             "status": {
               "type": "active"
             },
@@ -1858,7 +2306,7 @@
     "SubsidyGrant": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1867,20 +2315,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "fundingAppropriation",
+          "apiName": "appropriation",
           "cardinality": "ONE",
-          "displayName": "fundingAppropriation",
+          "displayName": "appropriation",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.Appropriation.appropriation-funds-subsidy-grant.SubsidyGrant",
           "objectTypeApiName": "Appropriation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "beneficialOwners",
-          "cardinality": "MANY",
-          "displayName": "beneficialOwners",
-          "linkTypeRid": "ri.SubsidyGrant.subsidy-grant-identifies-beneficial-owner.BeneficialOwner",
-          "objectTypeApiName": "BeneficialOwner",
           "status": "ACTIVE"
         }
       ],
@@ -1888,8 +2328,8 @@
         "aliases": [],
         "apiName": "SubsidyGrant",
         "datasources": [],
-        "description": "A subsidy or grant payment record from government subsidy databases.",
-        "displayName": "補助金",
+        "description": "A subsidy or grant payment made by a government entity to a recipient, as published in subsidy disclosure databases.",
+        "displayName": "Subsidy Grant",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1898,12 +2338,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SubsidyGrant.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SubsidyGrant.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "disclosedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DisclosedAt",
+            "rid": "ri.SubsidyGrant.disclosedAt",
             "status": {
               "type": "active"
             },
@@ -1958,48 +2422,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "grantProgramCode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GrantProgramCode",
-            "rid": "ri.SubsidyGrant.grantProgramCode",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "grantedAmountYen": {
+          "grantAmount": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "GrantedAmountYen",
-            "rid": "ri.SubsidyGrant.grantedAmountYen",
+            "displayName": "GrantAmount",
+            "rid": "ri.SubsidyGrant.grantAmount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPubliclyDisclosed": {
+          "grantProgramName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GrantProgramName",
+            "rid": "ri.SubsidyGrant.grantProgramName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "grantingEntity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GrantingEntity",
+            "rid": "ri.SubsidyGrant.grantingEntity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPubliclyDisclosed",
-            "rid": "ri.SubsidyGrant.isPubliclyDisclosed",
+            "displayName": "IsPublished",
+            "rid": "ri.SubsidyGrant.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "paymentDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PaymentDate",
-            "rid": "ri.SubsidyGrant.paymentDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SubsidyGrant.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -2012,6 +2488,18 @@
             },
             "displayName": "RecipientName",
             "rid": "ri.SubsidyGrant.recipientName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SubsidyGrant.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2048,54 +2536,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "jpFiscalGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "jpFiscalGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.jp-fiscal-to-repository-anchor.BudgetBook",
+          "objectTypeApiName": "BudgetBook",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "jpFiscalDomainItems",
+          "cardinality": "MANY",
+          "displayName": "jpFiscalDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.jp-fiscal-to-canonical-parent.BudgetBook",
+          "objectTypeApiName": "BudgetBook",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiJpFiscal",
-    "description": "Ontology for tracking the flow of public funds from budget appropriation through contracts and subsidy grants to audit findings, sourced exclusively from Japanese government open-data portals.",
-    "displayName": "Japanese Public Fiscal Data Flow",
+    "description": "Ontology for ingesting and normalizing Japanese government public fiscal data (budgets, contracts, subsidies, audit findings) as a traceable fund-flow record from primary sources.",
+    "displayName": "Japanese Public Fiscal Data Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-fiscal-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

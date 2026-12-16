@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-jp-fiscal
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.jpfiscal.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-jp-fiscal")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 5913)
+    (:md/sha256 "793e5cdfaa04c4fa7a3fdf41e2912067cef3a2c2a347c9d1bcc74c347d423046"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 5405)
+    (:md/sha256 "54f9305aaab86311ca8c0a4674e041a46f02309dbbd7ebbe75d87a72477861c3"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 4854)
+    (:md/sha256 "462e08756385776518a6662860ba0e56a28db4173bcc02c9291c8c1b33da8af7"))
+
+)
